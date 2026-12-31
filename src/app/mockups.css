@@ -1,0 +1,384 @@
+/* Each app keeps its own colors, type and measures. The names follow the platform ids. */
+.mock {
+  --m-bg: #fff;
+  --m-text: #111;
+  --m-soft: #667;
+  --m-card: #f2f2f2;
+  --m-link: #027eb5;
+  --m-line: #ddd;
+  background: var(--m-bg);
+  color: var(--m-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  border-radius: 14px;
+  padding: 18px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.mock .url {
+  color: var(--m-link);
+}
+.mock .soft {
+  color: var(--m-soft);
+}
+.mock .wide {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.91;
+  object-fit: cover;
+}
+.mock .thumb {
+  flex: none;
+  object-fit: cover;
+}
+.mock .bar {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--m-line);
+}
+.mock .face {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--m-line);
+}
+.mock .row {
+  display: flex;
+  gap: 10px;
+}
+.mock .grow {
+  flex: 1;
+  min-width: 0;
+}
+.mock .time {
+  font-size: 11px;
+  text-align: right;
+}
+.clamp-1,
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+.whatsapp {
+  --m-bg: #efe7dc;
+  --m-text: #111b21;
+  --m-soft: #5a6b62;
+  --m-card: #cdf3c6;
+  --m-link: #027eb5;
+}
+.whatsapp .bubble {
+  margin-left: auto;
+  width: min(100%, 340px);
+  padding: 4px;
+  border-radius: 9px 0 9px 9px;
+  background: #d9fdd3;
+  box-shadow: 0 1px 1px #0b141a22;
+}
+.whatsapp .card {
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--m-card);
+}
+.whatsapp .copy {
+  padding: 8px 10px 9px;
+}
+.whatsapp .foot {
+  padding: 6px 6px 3px;
+}
+
+.imessage {
+  --m-bg: #fff;
+  --m-card: #e9e9eb;
+  --m-soft: #6d6d72;
+  border: 1px solid var(--line);
+}
+.imessage .bubble {
+  margin-left: auto;
+  width: min(100%, 300px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--m-card);
+}
+.imessage .copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 11px;
+  font-size: 13px;
+}
+.imessage .sent {
+  margin: 0 0 6px auto;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 18px;
+  background: #0a7cff;
+  color: #fff;
+  font-size: 15px;
+}
+
+.x {
+  --m-text: #0f1419;
+  --m-soft: #536471;
+  --m-line: #dbe3e8;
+  --m-link: #1d9bf0;
+  border: 1px solid var(--line);
+}
+.x .card {
+  position: relative;
+  border: 1px solid var(--m-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.x .strip {
+  position: absolute;
+  inset: auto 12px 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #000000c4;
+  color: #fff;
+  font-size: 13px;
+}
+.x .small {
+  display: flex;
+  align-items: stretch;
+}
+.x .small .thumb {
+  width: 122px;
+  min-height: 122px;
+  background: var(--m-line);
+}
+
+.linkedin {
+  --m-text: #191919;
+  --m-soft: #5e5e5e;
+  --m-card: #edf3f8;
+  --m-link: #0a66c2;
+  border: 1px solid var(--line);
+}
+.linkedin .card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--m-card);
+}
+.linkedin .thumb {
+  width: 128px;
+  height: 72px;
+  border-radius: 8px;
+}
+
+.facebook {
+  --m-text: #080809;
+  --m-soft: #5f6368;
+  --m-card: #f0f2f5;
+  --m-link: #0064d1;
+  border: 1px solid var(--line);
+  padding: 18px 0 0;
+}
+.facebook > .row,
+.facebook > .url {
+  margin-inline: 18px;
+}
+.facebook .card {
+  display: flex;
+  background: var(--m-card);
+}
+.facebook .large {
+  flex-direction: column;
+}
+.facebook .copy {
+  padding: 11px 18px 14px;
+  min-width: 0;
+}
+.facebook .thumb {
+  width: 124px;
+  height: 124px;
+}
+.facebook .domain {
+  font-size: 12.5px;
+  text-transform: uppercase;
+}
+
+.slack {
+  --m-text: #1d1c1d;
+  --m-soft: #616061;
+  --m-link: #1264a3;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.46;
+}
+.slack .face {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.slack .card {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 4px solid var(--m-line);
+}
+.slack .wide {
+  max-width: 360px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+.slack .thumb {
+  width: 75px;
+  height: 75px;
+  border-radius: 8px;
+}
+
+.discord {
+  --m-bg: #fff;
+  --m-text: #313338;
+  --m-soft: #5c5e66;
+  --m-card: #f2f3f5;
+  --m-link: #006ce7;
+  border: 1px solid var(--line);
+}
+.discord .card {
+  display: grid;
+  max-width: 432px;
+  margin-top: 6px;
+  padding: 10px 16px 16px 12px;
+  border-left: 4px solid var(--accent, var(--m-line));
+  border-radius: 4px;
+  background: var(--m-card);
+}
+.discord .wide {
+  margin-top: 14px;
+  border-radius: 4px;
+}
+.discord .thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+}
+
+.telegram {
+  --m-bg: linear-gradient(140deg, #d5dfa2, #92bd93 60%, #7fb39a);
+  --m-text: #000;
+  --m-soft: #4a8a3e;
+  --m-card: #4fae4e1f;
+  --m-link: #2678b6;
+  --m-line: #4fae4e;
+}
+.telegram .bubble {
+  margin-left: auto;
+  width: min(100%, 360px);
+  padding: 7px 9px 5px;
+  border-radius: 14px 14px 4px 14px;
+  background: #effdde;
+}
+.telegram .card {
+  margin-top: 5px;
+  padding: 5px 8px 7px 9px;
+  border-left: 3px solid var(--m-line);
+  border-radius: 5px;
+  background: var(--m-card);
+}
+.telegram .brand {
+  color: #2f8f33;
+}
+.telegram .wide {
+  margin-top: 7px;
+  border-radius: 5px;
+}
+.telegram .thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] {
+  .whatsapp {
+    --m-bg: #0b141a;
+    --m-text: #e9edef;
+    --m-soft: #9fc2b8;
+    --m-card: #025144;
+    --m-link: #53bdeb;
+  }
+  .whatsapp .bubble {
+    background: #005c4b;
+  }
+  .imessage {
+    --m-bg: #000;
+    --m-text: #fff;
+    --m-card: #26262a;
+    --m-soft: #9d9da5;
+  }
+  .x {
+    --m-bg: #000;
+    --m-text: #e7e9ea;
+    --m-soft: #7d8287;
+    --m-line: #2f3336;
+  }
+  .linkedin {
+    --m-bg: #1b1f23;
+    --m-text: #ecedee;
+    --m-soft: #a9adb1;
+    --m-card: #2b3036;
+    --m-link: #71b7fb;
+    --m-line: #3a4047;
+  }
+  .facebook {
+    --m-bg: #252728;
+    --m-text: #e2e5e9;
+    --m-soft: #b0b3b8;
+    --m-card: #333536;
+    --m-link: #5aa7ff;
+    --m-line: #45484a;
+  }
+  .slack {
+    --m-bg: #1a1d21;
+    --m-text: #d1d2d3;
+    --m-soft: #ababad;
+    --m-link: #1d9bd1;
+    --m-line: #45484d;
+  }
+  .discord {
+    --m-bg: #313338;
+    --m-text: #dbdee1;
+    --m-soft: #b5bac1;
+    --m-card: #2b2d31;
+    --m-link: #00a8fc;
+    --m-line: #1e1f22;
+  }
+  .discord .face,
+  .discord .bar {
+    background: #4a4d55;
+  }
+  .telegram {
+    --m-bg: #0e1621;
+    --m-text: #fff;
+    --m-soft: #8fc0ea;
+    --m-card: #ffffff14;
+    --m-link: #83caff;
+    --m-line: #83caff;
+  }
+  .telegram .bubble {
+    background: #2b5278;
+  }
+  .telegram .brand {
+    color: #83caff;
+  }
+}

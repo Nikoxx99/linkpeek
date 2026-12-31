@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - run: pnpm check
+
+  # ci-audit: ignore C9 the image builds in about a minute without a cache
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t linkpeek .
+      - name: Start the container and use it
+        run: |
+          docker run -d --name linkpeek -p 3000:3000 linkpeek
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS localhost:3000/api/health
+          curl -fsS localhost:3000/es | grep -q "tu enlace"
+          curl -fsS localhost:3000/api/inspect -H "content-type: application/json" -d '{"html":"<title>Hi</title>"}' | grep -q '"ok":true'
+          curl -sS localhost:3000/api/inspect -H "content-type: application/json" -d '{"url":"http://169.254.169.254/"}' | grep -q '"blocked"'

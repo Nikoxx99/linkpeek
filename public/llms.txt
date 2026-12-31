@@ -1,0 +1,17 @@
+# LinkPeek
+
+> Free, open source tool that shows how a URL looks when shared on WhatsApp, iMessage, X, LinkedIn, Facebook, Slack, Discord and Telegram, checks its Open Graph and Twitter Card tags, and writes the corrected ones.
+
+- App in English: https://linkpeek.nicodelatam.com/
+- App in Spanish: https://linkpeek.nicodelatam.com/es
+- Check a page directly: https://linkpeek.nicodelatam.com/?url=example.com
+- Source code (MIT): https://github.com/Nikoxx99/linkpeek
+
+## API
+
+POST https://linkpeek.nicodelatam.com/api/inspect with JSON `{"url": "example.com"}` or `{"html": "<head>…</head>"}`.
+Returns `{"ok": true, "report": {...}}` or `{"ok": false, "error": "..."}`. Limit: 12 requests per minute and 120 per hour per address.
+
+## Contact
+
+Built by Ni.CO, custom software from Colombia: https://nicodelatam.com, hola@nicodelatam.com
