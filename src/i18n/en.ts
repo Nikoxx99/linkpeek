@@ -181,7 +181,7 @@ export const en = {
   footer: {
     built: "Built by",
     privacy:
-      "Pages are read when you ask and never stored. Google Analytics counts visits, not the addresses you check.",
+      "Pages are read when you ask and never stored. Google Analytics and Pulso count visits, not the addresses you check.",
   },
   notFound: { title: "This page does not exist", action: "Go to LinkPeek" },
 };

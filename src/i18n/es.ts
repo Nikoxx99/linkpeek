@@ -207,7 +207,7 @@ export const es: Dictionary = {
   footer: {
     built: "Hecho por",
     privacy:
-      "Las páginas se leen cuando lo pides y no se guardan. Google Analytics cuenta las visitas, no las direcciones que revisas.",
+      "Las páginas se leen cuando lo pides y no se guardan. Google Analytics y Pulso cuentan las visitas, no las direcciones que revisas.",
   },
   notFound: { title: "Esta página no existe", action: "Ir a LinkPeek" },
 };
