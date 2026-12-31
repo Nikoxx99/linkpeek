@@ -65,7 +65,7 @@ function IMessage({ preview: p, t }: Props) {
             <p className="soft">{p.domain}</p>
           </div>
           {p.layout !== "large" && (p.image || p.icon) && (
-            <img src={p.image?.preview ?? p.icon} alt="" className="thumb size-10 rounded-md" />
+            <img src={p.image?.preview ?? p.icon} alt="" className="thumb size-10 rounded-[6px]" />
           )}
         </div>
       </div>
@@ -154,7 +154,7 @@ function Slack({ preview: p, address, t }: Props) {
         <div className="card">
           <div className="grow">
             <p className="flex items-center gap-2 font-bold">
-              {p.icon && <img src={p.icon} alt="" className="size-4 rounded-sm" />}
+              {p.icon && <img src={p.icon} alt="" className="size-4 rounded-[4px]" />}
               <span className="clamp-1">{p.siteName || p.domain}</span>
             </p>
             <p className="url clamp-2 font-bold">{p.title}</p>

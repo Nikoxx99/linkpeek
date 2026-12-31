@@ -2,14 +2,15 @@ import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV === "development";
 
+const google = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 const csp = [
   "default-src 'self'",
   // The pages are static, so Next's inline bootstrap cannot carry a nonce.
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://*.googletagmanager.com${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${google}`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",

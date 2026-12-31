@@ -28,6 +28,6 @@
     }
   },
   "files": {
-    "includes": ["**", "!public"]
+    "includes": ["**", "!public", "!src/genesis", "!src/components/ui"]
   }
 }

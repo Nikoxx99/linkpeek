@@ -24,8 +24,8 @@ export function Peek({ className }: { className?: string }) {
   }, []);
   return (
     <svg ref={svg} viewBox="0 0 44 14" className={className} aria-hidden="true">
-      <path fill="var(--link)" d="M1 14a10 13 0 0 1 20 0zM23 14a10 13 0 0 1 20 0z" />
-      <g ref={pupils} fill="var(--bg)" className="transition-transform duration-150 ease-out">
+      <path fill="var(--primary)" d="M1 14a10 13 0 0 1 20 0zM23 14a10 13 0 0 1 20 0z" />
+      <g ref={pupils} fill="var(--background)" className="transition-transform duration-150 ease-out">
         <circle cx="11" cy="9" r="3.4" />
         <circle cx="33" cy="9" r="3.4" />
       </g>

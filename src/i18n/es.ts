@@ -15,7 +15,7 @@ export const es: Dictionary = {
       "Revisa cualquier página como aparece en WhatsApp, X, LinkedIn, Slack y más, y copia las etiquetas corregidas.",
     imageAlt: "LinkPeek: mira tu enlace como lo verán los demás",
   },
-  nav: { theme: "Cambiar tema", language: "Idioma", home: "LinkPeek, inicio" },
+  nav: { language: "Idioma", home: "LinkPeek, inicio" },
   hero: {
     before: "Mira ",
     link: "tu enlace",
@@ -39,7 +39,14 @@ export const es: Dictionary = {
     clean: "Listo para compartir",
     recheck: "Revisar de nuevo",
   },
-  view: { label: "Versión que se muestra", now: "Ahora", corrected: "Corregido" },
+  view: {
+    label: "Versión que se muestra",
+    now: "Ahora",
+    corrected: "Corregido",
+    theme: "Tema de las apps",
+    light: "Claro",
+    dark: "Oscuro",
+  },
   errors: {
     invalid_url: () => "Esa dirección no es válida. Prueba con algo como ejemplo.com/pagina.",
     blocked: () =>
@@ -197,6 +204,10 @@ export const es: Dictionary = {
     action: "Escríbenos",
     subject: "Proyecto desde LinkPeek",
   },
-  footer: { built: "Hecho por", privacy: "Las páginas se leen cuando lo pides y no se guardan." },
+  footer: {
+    built: "Hecho por",
+    privacy:
+      "Las páginas se leen cuando lo pides y no se guardan. Google Analytics cuenta las visitas, no las direcciones que revisas.",
+  },
   notFound: { title: "Esta página no existe", action: "Ir a LinkPeek" },
 };

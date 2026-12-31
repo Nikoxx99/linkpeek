@@ -4,7 +4,7 @@ import type { Report } from "./inspect/types";
 import { homePath, type Lang, SITE } from "./site";
 
 /** Weight of public/og-*.jpg. `test/site.test.ts` fails if the files change. */
-export const CARD_BYTES: Record<Lang, number> = { en: 106635, es: 106636 };
+export const CARD_BYTES: Record<Lang, number> = { en: 92575, es: 96744 };
 
 /** LinkPeek's own report, drawn before the visitor checks anything. */
 export function exampleReport(lang: Lang): Report {
@@ -22,7 +22,7 @@ export function exampleReport(lang: Lang): Report {
       canonical: url,
       lang,
       robots: "",
-      themeColor: "#0000ee",
+      themeColor: "#dc1f3a",
       icon: "/icon.svg",
       touchIcon: "/apple-touch-icon.png",
       og: {

@@ -20,8 +20,8 @@ export default function NotFound() {
           const t = dictionaries[lang].notFound;
           return (
             <div key={lang} lang={lang}>
-              <h1 className="font-bold text-4xl tracking-tight">{t.title}</h1>
-              <a href={homePath(lang)} className="hyper mt-2 inline-block text-xl">
+              <h1 className="title text-3xl">{t.title}</h1>
+              <a href={homePath(lang)} className="link mt-2 inline-block text-lg">
                 {t.action}
               </a>
             </div>

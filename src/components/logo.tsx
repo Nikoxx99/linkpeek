@@ -1,18 +1,6 @@
-/** Two eyes looking over the underline of a link. */
+/** Two eyes looking over the underline of a link. Drawn by `pnpm brand`. */
 export function Mark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="15" fill="var(--link)" />
-      <g fill="var(--on-link)">
-        <path d="M12 41a10 13 0 0 1 20 0zM32 41a10 13 0 0 1 20 0z" />
-        <rect x="8" y="45" width="48" height="6" rx="3" />
-      </g>
-      <g fill="var(--link)">
-        <circle cx="25" cy="36" r="4" />
-        <circle cx="45" cy="36" r="4" />
-      </g>
-    </svg>
-  );
+  return <img src="/icon.svg" alt="" width={64} height={64} className={className} />;
 }
 
 export function GithubIcon({ className }: { className?: string }) {

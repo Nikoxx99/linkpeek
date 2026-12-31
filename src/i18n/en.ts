@@ -118,7 +118,7 @@ export const en = {
       "See any page as it appears on WhatsApp, X, LinkedIn, Slack and more, and copy the tags that fix it.",
     imageAlt: "LinkPeek: see your link the way everyone else will",
   },
-  nav: { theme: "Switch theme", language: "Language", home: "LinkPeek, home" },
+  nav: { language: "Language", home: "LinkPeek, home" },
   hero: {
     before: "See ",
     link: "your link",
@@ -142,7 +142,14 @@ export const en = {
     clean: "Ready to share",
     recheck: "Check again",
   },
-  view: { label: "Version shown", now: "Now", corrected: "Corrected" },
+  view: {
+    label: "Version shown",
+    now: "Now",
+    corrected: "Corrected",
+    theme: "App theme",
+    light: "Light",
+    dark: "Dark",
+  },
   errors,
   previews: { from: "From", message: "Take a look at this", notes, imageAlt: "Page image" },
   diagnosis: { title: "Diagnosis", passed: (n: number) => `${n} in order`, checks },
@@ -171,7 +178,11 @@ export const en = {
     action: "Write to us",
     subject: "Project from LinkPeek",
   },
-  footer: { built: "Built by", privacy: "Pages are read when you ask and never stored." },
+  footer: {
+    built: "Built by",
+    privacy:
+      "Pages are read when you ask and never stored. Google Analytics counts visits, not the addresses you check.",
+  },
   notFound: { title: "This page does not exist", action: "Go to LinkPeek" },
 };
 
