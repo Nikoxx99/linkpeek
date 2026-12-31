@@ -31,4 +31,4 @@ No usa base de datos, cuentas ni variables de entorno. La API, los límites y la
 
 ## Licencia
 
-[MIT](LICENSE). Hecho por [Ni.CO](https://nicodelatam.com). Proyectos a medida: hola@nicodelatam.com
+[MIT](LICENSE). Los componentes de interfaz vienen de GENESIS, basado en shadcn/ui ([avisos](GENESIS_THIRD_PARTY_NOTICES.md)); las tipografías de `src/fonts` tienen licencia OFL. Hecho por [Ni.CO](https://nicodelatam.com). Proyectos a medida: hola@nicodelatam.com

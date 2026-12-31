@@ -1,11 +1,18 @@
 "use client";
 
 import { Check as CheckIcon, CircleAlert, Copy, ImagePlus, Info, TriangleAlert, X } from "lucide-react";
-import { type ChangeEvent, type KeyboardEvent, useId, useMemo, useState } from "react";
+import { type ChangeEvent, useId, useMemo, useState } from "react";
 import type { Dictionary } from "@/i18n";
+import { track } from "@/lib/analytics";
 import { type CheckLevel, runChecks } from "@/lib/checks";
 import type { ImageInfo, Report } from "@/lib/inspect/types";
 import { htmlTags, nextTags, type TagValues } from "@/lib/tags";
+import { Button, buttonVariants } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { SegmentedControl } from "./ui/segmented-control";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+import { Textarea } from "./ui/textarea";
 
 export interface Edits {
   title?: string;
@@ -14,13 +21,11 @@ export interface Edits {
 }
 
 const LEVELS: Record<CheckLevel, { Icon: typeof Info; color: string }> = {
-  error: { Icon: CircleAlert, color: "text-bad" },
-  warn: { Icon: TriangleAlert, color: "text-warn" },
-  info: { Icon: Info, color: "text-muted" },
-  ok: { Icon: CheckIcon, color: "text-good" },
+  error: { Icon: CircleAlert, color: "text-destructive" },
+  warn: { Icon: TriangleAlert, color: "text-warning" },
+  info: { Icon: Info, color: "text-muted-foreground" },
+  ok: { Icon: CheckIcon, color: "text-success" },
 };
-
-type Tab = "diagnosis" | "tags";
 
 interface PanelProps {
   report: Report;
@@ -31,46 +36,19 @@ interface PanelProps {
 }
 
 export function Panel({ report, values, edits, onEdit, t }: PanelProps) {
-  const [tab, setTab] = useState<Tab>("diagnosis");
-  const id = useId();
-  const tabs: [Tab, string][] = [
-    ["diagnosis", t.diagnosis.title],
-    ["tags", t.tags.title],
-  ];
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    const next = tab === "tags" ? "diagnosis" : "tags";
-    setTab(next);
-    document.getElementById(`${id}-${next}`)?.focus();
-  };
   return (
-    <div>
-      <div role="tablist" className="flex gap-6 border-line border-b">
-        {tabs.map(([name, label]) => (
-          <button
-            key={name}
-            id={`${id}-${name}`}
-            type="button"
-            role="tab"
-            aria-selected={tab === name}
-            aria-controls={`${id}-panel`}
-            tabIndex={tab === name ? 0 : -1}
-            onClick={() => setTab(name)}
-            onKeyDown={onKeyDown}
-            className="-mb-px border-transparent border-b-2 pb-3 font-semibold text-lg text-muted hover:text-ink aria-selected:border-link aria-selected:text-link"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${tab}`} className="pt-5">
-        {tab === "diagnosis" ? (
-          <Diagnosis report={report} t={t.diagnosis} />
-        ) : (
-          <Tags values={values} edits={edits} onEdit={onEdit} t={t.tags} />
-        )}
-      </div>
-    </div>
+    <Tabs defaultValue="diagnosis" className="gap-0 border-primary border-l-2 bg-card p-5 sm:p-6">
+      <TabsList variant="line" activateOnFocus className="w-full justify-start gap-6 border-b p-0">
+        <TabsTrigger value="diagnosis">{t.diagnosis.title}</TabsTrigger>
+        <TabsTrigger value="tags">{t.tags.title}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="diagnosis" className="pt-6 text-[15px]">
+        <Diagnosis report={report} t={t.diagnosis} />
+      </TabsContent>
+      <TabsContent value="tags" className="pt-6 text-[15px]">
+        <Tags values={values} edits={edits} onEdit={onEdit} t={t.tags} />
+      </TabsContent>
+    </Tabs>
   );
 }
 
@@ -87,8 +65,8 @@ function Diagnosis({ report, t }: { report: Report; t: Dictionary["diagnosis"] }
           <li key={id} className="flex gap-3">
             <Icon className={`mt-0.5 size-5 shrink-0 ${color}`} aria-hidden="true" />
             <div className="min-w-0">
-              <p className="font-semibold leading-snug">{title}</p>
-              <p className="break-words text-[15px] text-muted leading-snug">{detail}</p>
+              <p className="font-medium leading-snug">{title}</p>
+              <p className="mt-0.5 break-words text-sm text-muted-foreground leading-normal">{detail}</p>
             </div>
           </li>
         );
@@ -101,7 +79,7 @@ function Diagnosis({ report, t }: { report: Report; t: Dictionary["diagnosis"] }
       {list(pending)}
       {passed.length > 0 && (
         <details className="mt-6">
-          <summary className="mb-4 font-semibold text-good">{t.passed(passed.length)}</summary>
+          <summary className="mb-4 font-medium text-success">{t.passed(passed.length)}</summary>
           {list(passed)}
         </details>
       )}
@@ -136,10 +114,10 @@ function Tags({ values, edits, onEdit, t }: TagsProps) {
   const [badImage, setBadImage] = useState(false);
   const id = useId();
   const code = format === "html" ? htmlTags(values) : nextTags(values);
-  const field = "w-full rounded-lg border border-line bg-bg px-3 py-2.5 focus:border-link focus:outline-none";
 
   const copy = async () => {
     await navigator.clipboard.writeText(code);
+    track("copy_tags", { format, edited: Object.values(edits).some((value) => value !== undefined) });
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -160,35 +138,40 @@ function Tags({ values, edits, onEdit, t }: TagsProps) {
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor={`${id}-title`} className="mb-1.5 flex justify-between font-semibold text-sm">
+        <Label htmlFor={`${id}-title`} className="mb-2 justify-between">
           {t.editTitle}
-          <span className="font-normal text-muted tabular-nums">{values.title.length}</span>
-        </label>
-        <input
+          <span className="font-normal text-muted-foreground tabular-nums">{values.title.length}</span>
+        </Label>
+        <Input
           id={`${id}-title`}
-          className={field}
+          className="bg-secondary"
           value={edits.title ?? (values.placeholders.includes("title") ? "" : values.title)}
           placeholder={t.fallback.title}
           onChange={(event) => onEdit({ ...edits, title: event.target.value })}
         />
       </div>
       <div>
-        <label htmlFor={`${id}-description`} className="mb-1.5 flex justify-between font-semibold text-sm">
+        <Label htmlFor={`${id}-description`} className="mb-2 justify-between">
           {t.editDescription}
-          <span className="font-normal text-muted tabular-nums">{values.description.length}</span>
-        </label>
-        <textarea
+          <span className="font-normal text-muted-foreground tabular-nums">{values.description.length}</span>
+        </Label>
+        <Textarea
           id={`${id}-description`}
-          rows={3}
-          className={`${field} block resize-y`}
+          className="bg-secondary px-3"
           value={edits.description ?? (values.placeholders.includes("description") ? "" : values.description)}
           placeholder={t.fallback.description}
           onChange={(event) => onEdit({ ...edits, description: event.target.value })}
         />
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3.5 py-2 font-semibold focus-within:outline-3 focus-within:outline-link hover:bg-panel">
-          <ImagePlus className="size-4.5" aria-hidden="true" />
+        <label
+          data-slot="button"
+          className={buttonVariants({
+            variant: "outline",
+            className: "cursor-pointer has-focus-visible:ring-3 has-focus-visible:ring-ring",
+          })}
+        >
+          <ImagePlus aria-hidden="true" />
           {t.chooseImage}
           <input
             type="file"
@@ -198,52 +181,39 @@ function Tags({ values, edits, onEdit, t }: TagsProps) {
           />
         </label>
         {edits.image && (
-          <button
-            type="button"
-            onClick={() => setImage()}
-            className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
-          >
-            <X className="size-4" aria-hidden="true" />
+          <Button variant="ghost" onClick={() => setImage()} className="text-muted-foreground">
+            <X aria-hidden="true" />
             {t.removeImage}
-          </button>
+          </Button>
         )}
         {badImage && (
-          <p role="alert" className="text-bad text-sm">
+          <p role="alert" className="text-destructive text-sm">
             {t.badImage}
           </p>
         )}
       </div>
       {(values.placeholders.includes("image") || edits.image) && (
-        <p className="text-sm text-warn">
-          {t.pending} <code className="break-all font-mono text-[13px]">{values.image}</code>
+        <p className="text-sm text-warning">
+          {t.pending} <code className="mt-1 block break-all">{values.image}</code>
         </p>
       )}
-      <div className="overflow-hidden rounded-xl bg-panel">
-        <div className="flex items-center justify-between gap-3 py-2 pr-2 pl-4">
-          <fieldset className="flex gap-4">
-            <legend className="sr-only">{t.format}</legend>
-            {(["html", "next"] as const).map((name) => (
-              <label
-                key={name}
-                className="cursor-pointer font-semibold text-muted text-sm has-checked:text-link has-checked:underline has-checked:underline-offset-4 has-focus-visible:outline-3"
-              >
-                <input
-                  type="radio"
-                  name={`${id}-format`}
-                  checked={format === name}
-                  onChange={() => setFormat(name)}
-                  className="sr-only"
-                />
-                {name === "html" ? "HTML" : "Next.js"}
-              </label>
-            ))}
-          </fieldset>
-          <button type="button" onClick={copy} className="cta px-3.5 py-2 text-sm">
-            {copied ? <CheckIcon className="size-4" /> : <Copy className="size-4" />}
+      <div className="bg-background">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3">
+          <SegmentedControl
+            aria-label={t.format}
+            value={format}
+            onValueChange={(next) => setFormat(next as typeof format)}
+            options={[
+              { value: "html", label: "HTML" },
+              { value: "next", label: "Next.js" },
+            ]}
+          />
+          <Button onClick={copy}>
+            {copied ? <CheckIcon /> : <Copy />}
             <span aria-live="polite">{copied ? t.copied : t.copy}</span>
-          </button>
+          </Button>
         </div>
-        <pre className="max-h-[26rem] overflow-auto whitespace-pre-wrap break-words px-4 pt-1 pb-4 font-mono text-[13px] leading-relaxed">
+        <pre className="max-h-[26rem] overflow-auto whitespace-pre-wrap break-words px-4 pt-1 pb-4 text-[13px] leading-relaxed">
           {code}
         </pre>
       </div>

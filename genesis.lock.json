@@ -1,0 +1,17 @@
+{
+  "name": "@nicodelatam/genesis",
+  "version": "0.3.0",
+  "commit": "db4c13ea76ee865fd9f59782acfe472d707bf4e3",
+  "files": {
+    "src/genesis/genesis.css": "05597078428885c39acc4a79542eb344404cb7f10674a18ef5c2d9d1170cf3c8",
+    "src/genesis/tokens.css": "1a08e729f3db1fd6f15a01272dc701e03a92942782e5eac3256dcb2d8c06433e",
+    "src/genesis/shadcn-base.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "src/components/ui/button.tsx": "148866e87c922722525ecf5969e1dce011a78e7321d5601e6c13691b822aec2c",
+    "src/components/ui/input.tsx": "57b7b553ec8de6be0b0fc3731a0ac84d5b3240b4154b5abf0d3f19a9a3ef97bb",
+    "src/components/ui/label.tsx": "86232709f634da7f357a8aaec0e815f3f562604bb67202c88997fae97659b450",
+    "src/components/ui/segmented-control.tsx": "07eb6c188d7e7b8d77479a8346dd88faf22da2cb516693d0c0481639cc286596",
+    "src/components/ui/tabs.tsx": "07b41099cc3d68adb0fcf386736f1b8c4d166c20a0211955615977e22ddbe9ef",
+    "src/components/ui/textarea.tsx": "90b6ea8ec4cd96bc115aca3d37eb18e4e5ad89373e6d2f3bab46e55c0ee2cc0b",
+    "GENESIS_THIRD_PARTY_NOTICES.md": "df050c85278d38381af0852a67eb4430ed4a9006dc7b84a1c96b7dff4d9151c4"
+  }
+}

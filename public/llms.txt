@@ -4,7 +4,7 @@
 
 - App in English: https://linkpeek.nicodelatam.com/
 - App in Spanish: https://linkpeek.nicodelatam.com/es
-- Check a page directly: https://linkpeek.nicodelatam.com/?url=example.com
+- Check a page directly: https://linkpeek.nicodelatam.com/#url=example.com
 - Source code (MIT): https://github.com/Nikoxx99/linkpeek
 
 ## API

@@ -27,7 +27,7 @@ docker build -t linkpeek .
 docker run -p 3000:3000 linkpeek
 ```
 
-It has no database, accounts or environment variables. If you host it behind a proxy, the proxy must add the visitor's address to `X-Forwarded-For`: the rate limit uses the last entry.
+It has no database, accounts or environment variables. If you host it behind a proxy, the proxy must add the visitor's address to `X-Forwarded-For`: the rate limit uses the last entry. Google Analytics loads only on linkpeek.nicodelatam.com.
 
 ## API
 
@@ -56,4 +56,4 @@ Apps change their cards without notice and some rules are not documented. The so
 
 ## License
 
-[MIT](LICENSE). Built by [Ni.CO](https://nicodelatam.com). For custom projects: hola@nicodelatam.com
+[MIT](LICENSE). The interface components come from GENESIS, based on shadcn/ui ([notices](GENESIS_THIRD_PARTY_NOTICES.md)); the typefaces in `src/fonts` are under the OFL. Built by [Ni.CO](https://nicodelatam.com). For custom projects: hola@nicodelatam.com

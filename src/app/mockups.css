@@ -11,7 +11,6 @@
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.35;
-  border-radius: 14px;
   padding: 18px;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -103,7 +102,7 @@
   --m-bg: #fff;
   --m-card: #e9e9eb;
   --m-soft: #6d6d72;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .imessage .bubble {
   margin-left: auto;
@@ -134,7 +133,7 @@
   --m-soft: #536471;
   --m-line: #dbe3e8;
   --m-link: #1d9bf0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .x .card {
   position: relative;
@@ -168,7 +167,7 @@
   --m-soft: #5e5e5e;
   --m-card: #edf3f8;
   --m-link: #0a66c2;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .linkedin .card {
   display: flex;
@@ -189,7 +188,7 @@
   --m-soft: #5f6368;
   --m-card: #f0f2f5;
   --m-link: #0064d1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   padding: 18px 0 0;
 }
 .facebook > .row,
@@ -220,7 +219,7 @@
   --m-text: #1d1c1d;
   --m-soft: #616061;
   --m-link: #1264a3;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   font-size: 15px;
   line-height: 1.46;
 }
@@ -253,7 +252,7 @@
   --m-soft: #5c5e66;
   --m-card: #f2f3f5;
   --m-link: #006ce7;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
 }
 .discord .card {
   display: grid;
