@@ -2,7 +2,8 @@ import type { InspectError } from "./inspect/types";
 import { hideAddress } from "./share";
 import { SITE } from "./site";
 
-/** Google Analytics of linkpeek.nicodelatam.com. Copies hosted elsewhere load nothing. */
+/** Pulso and Google Analytics of linkpeek.nicodelatam.com. Copies hosted elsewhere load nothing. */
+const PULSO = "https://pulso.nicodelatam.com/p.js";
 const MEASUREMENT_ID = "G-SJZKRXE9VE";
 
 /** Where measuring needs prior consent (EEA, United Kingdom, Switzerland): no cookies there. */
@@ -26,6 +27,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    pulso?: ((name: string, props?: object) => void) & { q?: [string, object?][] };
   }
 }
 
@@ -46,12 +48,21 @@ export function startAnalytics() {
   gtag("config", MEASUREMENT_ID, {
     allow_google_signals: false,
   });
+  // Events wait here until Pulso loads.
+  const q: [string, object?][] = [];
+  window.pulso = Object.assign((...event: [string, object?]) => void q.push(event), { q });
+  load(PULSO);
+  load(`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`);
+}
+
+function load(src: string) {
   const script = document.createElement("script");
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+  script.src = src;
   document.head.append(script);
 }
 
 export function track<Name extends keyof Events>(name: Name, params: Events[Name]) {
   window.gtag?.("event", name, params);
+  window.pulso?.(name, params);
 }

@@ -27,7 +27,7 @@ docker build -t linkpeek .
 docker run -p 3000:3000 linkpeek
 ```
 
-It has no database, accounts or environment variables. If you host it behind a proxy, the proxy must add the visitor's address to `X-Forwarded-For`: the rate limit uses the last entry. Google Analytics loads only on linkpeek.nicodelatam.com.
+It has no database, accounts or environment variables. If you host it behind a proxy, the proxy must add the visitor's address to `X-Forwarded-For`: the rate limit uses the last entry. Google Analytics and [Pulso](https://github.com/Nikoxx99/pulso) load only on linkpeek.nicodelatam.com.
 
 ## API
 
